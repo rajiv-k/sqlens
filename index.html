@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQLens - SQL to ER Diagram</title>
+  <meta name="description" content="Generate ER diagrams from SQL CREATE TABLE statements.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-logo">&#9646;</span>
+        <span class="topbar-title">SQLens</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="toggleSqlBtn" class="btn" title="Toggle SQL input (T)">SQL</button>
+        <button id="uploadBtn" class="btn" title="Upload .sql file">Upload SQL</button>
+        <input type="file" id="fileInput" accept=".sql,.txt" hidden>
+        <button id="renderBtn" class="btn btn-primary">Render</button>
+        <button id="fitBtn" class="btn" title="Fit to view">Fit</button>
+        <div class="divider"></div>
+        <button id="exportBtn" class="btn" title="Export diagram">Export</button>
+        <div class="export-menu" id="exportMenu">
+          <button class="export-option" data-format="svg">Export as SVG</button>
+          <button class="export-option" data-format="png">Export as PNG</button>
+        </div>
+        <div class="divider"></div>
+        <button id="themeBtn" class="btn btn-icon" title="Toggle theme">
+          <span id="themeIcon">&#9788;</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="sql-drawer" id="sqlDrawer" aria-hidden="true">
+      <div class="sql-drawer-inner">
+        <textarea
+          id="sqlInput"
+          spellcheck="false"
+          placeholder="Paste SQL CREATE TABLE statements here, then click Render.
+
+Example:
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) UNIQUE
+);
+
+CREATE TABLE posts (
+  id INTEGER PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id),
+  title VARCHAR(255),
+  content TEXT
+);"
+        ></textarea>
+        <div class="drawer-footer">
+          <span id="status" class="status">Ready. Paste SQL or upload a file.</span>
+          <button id="clearBtn" class="btn btn-sm">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="editor-wrap">
+      <div id="graph">
+        <svg id="erdSvg" viewBox="0 0 1200 800"></svg>
+      </div>
+      <div class="minimap" id="minimap">
+        <svg id="minimapSvg"></svg>
+        <div class="minimap-viewport" id="minimapViewport"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
